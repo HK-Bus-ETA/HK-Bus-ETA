@@ -71826,7 +71826,8 @@
                         "3E862B92873F5811",
                         "57A0D4D6D4D57497",
                         "0F9D050D4229C0F7",
-                        "19171A194D7507D5"
+                        "19171A194D7507D5",
+                        "CC980FBC214BCCF9"
                     ]
                 }
             },
@@ -71969,7 +71970,8 @@
                         "C6E9CA12DCD8F695",
                         "04FC6E130D4953F4",
                         "0CE37125BC509E5D",
-                        "B6ECF261EB79418C"
+                        "B6ECF261EB79418C",
+                        "7483C9963686E2F2"
                     ]
                 }
             },
@@ -94830,7 +94832,8 @@
                         "F97A667725CDEB82",
                         "63DF37D89C356A04",
                         "FE801C732EC6EA42",
-                        "537F93CCE45CB56F"
+                        "537F93CCE45CB56F",
+                        "DFC270E9F05B557E"
                     ]
                 }
             },
@@ -95034,7 +95037,8 @@
                         "DF942A6B97EABDC4",
                         "CF579AAA2A4E506C",
                         "80B56E2C7719DAF4",
-                        "71E3EB7E709522C7"
+                        "71E3EB7E709522C7",
+                        "6F58AF0D366EB8CA"
                     ]
                 }
             },
@@ -95091,7 +95095,8 @@
                         "DF942A6B97EABDC4",
                         "CF579AAA2A4E506C",
                         "80B56E2C7719DAF4",
-                        "71E3EB7E709522C7"
+                        "71E3EB7E709522C7",
+                        "6F58AF0D366EB8CA"
                     ]
                 }
             },
@@ -115040,7 +115045,8 @@
                         "40A8EA2850B0979B",
                         "B943DBEE65B0B18F",
                         "5AF593F7A11180E2",
-                        "92A8281D80524F78"
+                        "92A8281D80524F78",
+                        "716D84D1B7EA256E"
                     ]
                 }
             },
@@ -115159,7 +115165,8 @@
                         "711927A9FAEF1158",
                         "F09FF6C6349030C6",
                         "D13C7436B13B4A4B",
-                        "EC9467FAB4EC7203"
+                        "EC9467FAB4EC7203",
+                        "21AD38E162AE7E57"
                     ]
                 }
             },
@@ -199674,7 +199681,8 @@
                         "64312A5DFF11636C",
                         "CB2A65E69B2B71BE",
                         "F0536729876AA9D0",
-                        "BC8F3F54B096B69F"
+                        "BC8F3F54B096B69F",
+                        "F401D97F031FEEED"
                     ]
                 }
             },
@@ -199837,7 +199845,8 @@
                         "69B5D7E02401C25B",
                         "4EEABE3D756581FB",
                         "FCAA34C69CFEF26C",
-                        "C3427DE8E291FFA6"
+                        "C3427DE8E291FFA6",
+                        "D6BE89205CDC6645"
                     ]
                 }
             },
@@ -202334,9 +202343,9 @@
                     ]
                 }
             },
-            "63R+99+LAM TSUEN WISHING TREE+TAI PO MARKET STATION":{
+            "63R+1+LAM TSUEN WISHING TREE+TAI PO MARKET STATION":{
                 "bound":{
-                    "kmb":"O"
+                    "kmb":"I"
                 },
                 "co":[
                     "kmb"
@@ -202347,18 +202356,50 @@
                 },
                 "freq":null,
                 "gtfsId":null,
-                "jt":null,
                 "nlbId":null,
                 "orig":{
                     "en":"Lam Tsuen Wishing Tree",
                     "zh":"林村許願樹"
                 },
                 "route":"63R",
-                "serviceType":"99",
+                "serviceType":"1",
                 "stops":{
                     "kmb":[
-                        "ZZZZZZZZZZZZZZZY",
-                        "ZZZZZZZZZZZZZZZZ"
+                        "74A3A3037E047C81",
+                        "BCC83D8C953DC504",
+                        "399EF919E10C7F33",
+                        "512C07C3D131AB5A",
+                        "46604706EE6CC765",
+                        "8581908CE476D2CF"
+                    ]
+                }
+            },
+            "63R+1+TAI PO MARKET STATION+LAM TSUEN WISHING TREE":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Lam Tsuen Wishing Tree",
+                    "zh":"林村許願樹"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tai Po Market Station",
+                    "zh":"大埔墟站"
+                },
+                "route":"63R",
+                "serviceType":"1",
+                "stops":{
+                    "kmb":[
+                        "8581908CE476D2CF",
+                        "0A8E2BA2F75E472E",
+                        "CCC4773031BC0FD8",
+                        "74A3A3037E047C81"
                     ]
                 }
             },
@@ -259894,7 +259935,8 @@
                         "BE4CE56A7102816E",
                         "CEE44B3D4CC3E847",
                         "453ABA7E5B17D60A",
-                        "B818259F753A3BE2"
+                        "B818259F753A3BE2",
+                        "E43D7EE404F2F7AC"
                     ]
                 }
             },
@@ -260017,7 +260059,8 @@
                         "996EC6B4E40A2E4A",
                         "7ADC6D521E6BECE6",
                         "E02E10C9135624F9",
-                        "7FC13D26792F63F9"
+                        "7FC13D26792F63F9",
+                        "33A62380EFEDAA3A"
                     ]
                 }
             },
@@ -349009,7 +349052,8 @@
                         "C6E9CA12DCD8F695",
                         "04FC6E130D4953F4",
                         "0CE37125BC509E5D",
-                        "B6ECF261EB79418C"
+                        "B6ECF261EB79418C",
+                        "3856383C8A22904A"
                     ]
                 }
             },
@@ -351004,7 +351048,8 @@
                         "40A8EA2850B0979B",
                         "B943DBEE65B0B18F",
                         "5AF593F7A11180E2",
-                        "92A8281D80524F78"
+                        "92A8281D80524F78",
+                        "716D84D1B7EA256E"
                     ]
                 }
             },
@@ -351085,7 +351130,8 @@
                         "B3F2EC8E42FA3184",
                         "2307DECBF51E9D7F",
                         "B75CD6E70417E21B",
-                        "471442D7E30D26EB"
+                        "471442D7E30D26EB",
+                        "E51AC47DDDA21250"
                     ]
                 }
             },
@@ -470010,6 +470056,16 @@
                     "zh":"長沙灣東京街"
                 }
             },
+            "55A17CAE7B78F23D":{
+                "location":{
+                    "lat":22.34457,
+                    "lng":114.17868
+                },
+                "name":{
+                    "en":"Lung Ting Lane",
+                    "zh":"龍庭里"
+                }
+            },
             "55AE88BFD351F56D":{
                 "location":{
                     "lat":22.31689,
@@ -478447,6 +478503,16 @@
                 "name":{
                     "en":"Tai Long",
                     "zh":"大朗"
+                }
+            },
+            "74A3A3037E047C81":{
+                "location":{
+                    "lat":22.45766,
+                    "lng":114.14293
+                },
+                "name":{
+                    "en":"Lam Tsuen Wishing Tree",
+                    "zh":"林村許願樹"
                 }
             },
             "74C0E91D535648A2":{
@@ -509168,6 +509234,16 @@
                 "name":{
                     "en":"Luen Wo Hui Bus Terminus",
                     "zh":"聯和墟總站"
+                }
+            },
+            "E96D787FC34DB7EB":{
+                "location":{
+                    "lat":22.34395,
+                    "lng":114.17961
+                },
+                "name":{
+                    "en":"Lung Ting Lane",
+                    "zh":"龍庭里"
                 }
             },
             "E97F002DCFA395B1":{
@@ -592063,6 +592139,12 @@
                     "90A92A87C0491478"
                 ]
             ],
+            "20011097":[
+                [
+                    "kmb",
+                    "BCC83D8C953DC504"
+                ]
+            ],
             "20011123":[
                 [
                     "gmb",
@@ -642501,6 +642583,14 @@
                 [
                     "kmb",
                     "DE46A23558FD6CF6"
+                ],
+                [
+                    "lrtfeeder",
+                    "K12-D020"
+                ],
+                [
+                    "lrtfeeder",
+                    "K14-D010"
                 ]
             ],
             "5134E170C222E516":[
@@ -665164,10 +665254,6 @@
                 ],
                 [
                     "kmb",
-                    "919C2FE90FDCAD6A"
-                ],
-                [
-                    "kmb",
                     "94A3E9298FD887C6"
                 ],
                 [
@@ -670093,10 +670179,6 @@
                 [
                     "kmb",
                     "375591F774538709"
-                ],
-                [
-                    "kmb",
-                    "8581908CE476D2CF"
                 ],
                 [
                     "kmb",
@@ -688431,6 +688513,12 @@
                 [
                     "lrtfeeder",
                     "K65-D150"
+                ]
+            ],
+            "BCC83D8C953DC504":[
+                [
+                    "gmb",
+                    "20011097"
                 ]
             ],
             "BCEEE192EF01C361":[
@@ -717348,6 +717436,10 @@
             "K12-D020":[
                 [
                     "kmb",
+                    "512C07C3D131AB5A"
+                ],
+                [
+                    "kmb",
                     "DE46A23558FD6CF6"
                 ],
                 [
@@ -717442,6 +717534,10 @@
                 ]
             ],
             "K14-D010":[
+                [
+                    "kmb",
+                    "512C07C3D131AB5A"
+                ],
                 [
                     "kmb",
                     "DE46A23558FD6CF6"
@@ -734225,8 +734321,8 @@
                 "zh":"陽光巴士(NR331S)"
             },
             "63R":{
-                "en":"On 29 Nov to 4 Dec Only - Route Details TBD",
-                "zh":"於11月29日至12月4日期間提供服務 - 未有路線資訊"
+                "en":"On 29 Nov to 4 Dec Only",
+                "zh":"於11月29日至12月4日期間提供服務"
             },
             "71P":{
                 "en":"On 26/9/2026 mid-night only",
