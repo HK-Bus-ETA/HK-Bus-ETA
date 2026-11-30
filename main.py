@@ -41,6 +41,25 @@ def merge(a, b, path=None):
             a[key] = b[key]
 
 
+def normalize_light_rail_stop_ids(data):
+    if isinstance(data, str):
+        if re.fullmatch(r"LR[0-9]+", data):
+            return "LR" + data[2:].zfill(3)
+        return data
+    if isinstance(data, list):
+        return [normalize_light_rail_stop_ids(value) for value in data]
+    if isinstance(data, dict):
+        result = {}
+        for key, value in data.items():
+            normalized_key = normalize_light_rail_stop_ids(key)
+            normalized_value = normalize_light_rail_stop_ids(value)
+            if normalized_key in result and result[normalized_key] != normalized_value:
+                raise ValueError(f"Conflicting Light Rail stop ID: {normalized_key}")
+            result[normalized_key] = normalized_value
+        return result
+    return data
+
+
 def get_web_json(url, max_retries=100, delay=5, timeout=30):
     for attempt in range(max_retries):
         try:
@@ -545,7 +564,7 @@ def download_and_process_data_sheet():
     global BUS_ROUTE
     url = "https://crawling-data.hkbuseta.com/routeFareList.min.json"
     response = requests.get(url)
-    DATA_SHEET = response.json()
+    DATA_SHEET = normalize_light_rail_stop_ids(response.json())
     clean_data_sheet(DATA_SHEET)
 
     DATA_SHEET["stopList"]["AC1FD9BDD09D1DD6"]["remark"] = {"en": "(STK FCA - Closed Area Permit Required)", "zh": "(沙頭角邊境禁區 - 需持邊境禁區許可證)"}
@@ -2066,7 +2085,7 @@ output = {
 mtr_data = requests.get("https://mtrdata.hkbuseta.com/mtr_data.json").json()
 merge(output, mtr_data)
 
-lrt_data = requests.get("https://mtrdata.hkbuseta.com/lrt_data.json").json()
+lrt_data = normalize_light_rail_stop_ids(requests.get("https://mtrdata.hkbuseta.com/lrt_data.json").json())
 merge(output, lrt_data)
 
 splash_data = requests.get("https://splash.hkbuseta.com/splash.json").json()
