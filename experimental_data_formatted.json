@@ -205335,7 +205335,7 @@
                     ]
                 }
             },
-            "65X+2+Wong Nai Tau+City One Station (Circular)":{
+            "65X+2+Shek Mun Station+Wong Nai Tau (Circular)":{
                 "bound":{
                     "gmb":"O"
                 },
@@ -205343,8 +205343,8 @@
                     "gmb"
                 ],
                 "dest":{
-                    "en":"City One Station (Circular)",
-                    "zh":"第一城站 (循環線)"
+                    "en":"Wong Nai Tau (Circular)",
+                    "zh":"黃泥頭 (循環線)"
                 },
                 "freq":{
                     "127":{
@@ -205358,8 +205358,8 @@
                 "gtfsId":"2011160",
                 "nlbId":null,
                 "orig":{
-                    "en":"Wong Nai Tau",
-                    "zh":"黃泥頭"
+                    "en":"Shek Mun Station",
+                    "zh":"石門站"
                 },
                 "route":"65X",
                 "serviceType":2,
