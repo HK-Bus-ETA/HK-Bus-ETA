@@ -133265,7 +133265,7 @@
                         "9179E2F718D0F436",
                         "EB0D8F8D1AF9DDDE",
                         "A67E402790581309",
-                        "91481C9100917BA7",
+                        "145AA374D8CB7123",
                         "54275D88AD8679D4",
                         "1BA4DE8405BB97BB",
                         "0D56ED01EED431BC",
@@ -205495,6 +205495,36 @@
                     ]
                 }
             },
+            "50K+1+Castle Peak Hospital+Tuen Mun Station":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Tuen Mun Station",
+                    "zh":"屯門站"
+                },
+                "fares":null,
+                "faresHoliday":null,
+                "freq":null,
+                "gtfsId":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Castle Peak Hospital",
+                    "zh":"青山醫院"
+                },
+                "route":"50K",
+                "serviceType":1,
+                "stops":{
+                    "ctb":[
+                        "003257",
+                        "003216",
+                        "003361"
+                    ]
+                }
+            },
             "50K+1+Hang Tau+Sheung Shui Station":{
                 "bound":{
                     "gmb":"I"
@@ -206369,6 +206399,69 @@
                     ]
                 }
             },
+            "50K+1+Tuen Mun Station+Castle Peak Hospital":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Castle Peak Hospital",
+                    "zh":"青山醫院"
+                },
+                "fares":null,
+                "faresHoliday":null,
+                "freq":null,
+                "gtfsId":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tuen Mun Station",
+                    "zh":"屯門站"
+                },
+                "route":"50K",
+                "serviceType":1,
+                "stops":{
+                    "ctb":[
+                        "003361",
+                        "003757",
+                        "003265"
+                    ]
+                }
+            },
+            "50K+98+Castle Peak Hospital+Tuen Mun Station":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Tuen Mun Station",
+                    "zh":"屯門站"
+                },
+                "fakeRoute":true,
+                "fares":null,
+                "faresHoliday":null,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Castle Peak Hospital",
+                    "zh":"青山醫院"
+                },
+                "route":"50K",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "004020",
+                        "003257",
+                        "003216",
+                        "003361"
+                    ]
+                }
+            },
             "50K+98+Tuen Mun Station+Castle Peak Hospital":{
                 "bound":{
                     "ctb":"O"
@@ -206399,36 +206492,6 @@
                         "003757",
                         "003265",
                         "004020"
-                    ]
-                }
-            },
-            "50K+99+Tuen Mun Station+Castle Peak Hospital":{
-                "bound":{
-                    "ctb":"O"
-                },
-                "co":[
-                    "ctb"
-                ],
-                "dest":{
-                    "en":"Castle Peak Hospital",
-                    "zh":"青山醫院"
-                },
-                "fares":null,
-                "faresHoliday":null,
-                "freq":null,
-                "gtfsId":null,
-                "jt":null,
-                "nlbId":null,
-                "orig":{
-                    "en":"Tuen Mun Station",
-                    "zh":"屯門站"
-                },
-                "route":"50K",
-                "serviceType":"99",
-                "stops":{
-                    "ctb":[
-                        "999998",
-                        "999999"
                     ]
                 }
             },
@@ -436037,7 +436100,7 @@
                         "04EA3349BDD260C8",
                         "452DC333DCAD8464",
                         "95974C5D780AB509",
-                        "727AA8B21AB74300",
+                        "145AA374D8CB7123",
                         "582EA09A77D20CC3",
                         "04543155BFC77A1B",
                         "6F03E19C5E800893",
@@ -475698,16 +475761,12 @@
             },
             "004020":{
                 "location":{
-                    "lat":22.203615,
-                    "lng":114.415195
+                    "lat":22.408763592091,
+                    "lng":113.97233835053
                 },
                 "name":{
-                    "en":"Stop Details TBD",
-                    "zh":"未有車站資訊"
-                },
-                "remark":{
-                    "en":"(Usually details will be updated in a few days)",
-                    "zh":"(資訊通常會在數日後更新出現)"
+                    "en":"Castle Peak Hospital",
+                    "zh":"青山醫院"
                 }
             },
             "00408DDF35401A43":{
@@ -557651,16 +557710,6 @@
                     "zh":"大灘"
                 }
             },
-            "727AA8B21AB74300":{
-                "location":{
-                    "lat":22.38954,
-                    "lng":114.20351
-                },
-                "name":{
-                    "en":"City One Shatin",
-                    "zh":"沙田第一城"
-                }
-            },
             "728473DC37894BC6":{
                 "location":{
                     "lat":22.27884,
@@ -629474,8 +629523,28 @@
                     "K58-D120"
                 ],
                 [
+                    "lightRail",
+                    "LR160"
+                ],
+                [
+                    "ctb",
+                    "003266"
+                ],
+                [
                     "kmb",
                     "1F6BFDF34BABCE6A"
+                ],
+                [
+                    "gmb",
+                    "20001402"
+                ],
+                [
+                    "kmb",
+                    "F307FDA96A1DF9A2"
+                ],
+                [
+                    "lrtfeeder",
+                    "K58-U110"
                 ]
             ],
             "003258":[
@@ -629580,6 +629649,10 @@
                 [
                     "lightRail",
                     "LR160"
+                ],
+                [
+                    "ctb",
+                    "003257"
                 ]
             ],
             "003267":[
@@ -630395,10 +630468,6 @@
             "003361":[
                 [
                     "kmb",
-                    "0678C85600B1A019"
-                ],
-                [
-                    "kmb",
                     "69EA07FBAB612E68"
                 ],
                 [
@@ -630406,20 +630475,8 @@
                     "79D68EE7C6CBAB9D"
                 ],
                 [
-                    "gmb",
-                    "20011812"
-                ],
-                [
-                    "kmb",
-                    "DBD6820299653B4E"
-                ],
-                [
                     "kmb",
                     "D74B67D55C63895F"
-                ],
-                [
-                    "mtr",
-                    "TUM"
                 ]
             ],
             "003363":[
@@ -634488,10 +634545,6 @@
                 [
                     "gmb",
                     "20002235"
-                ],
-                [
-                    "kmb",
-                    "727AA8B21AB74300"
                 ],
                 [
                     "kmb",
@@ -639281,10 +639334,6 @@
                 ]
             ],
             "0678C85600B1A019":[
-                [
-                    "ctb",
-                    "003361"
-                ],
                 [
                     "gmb",
                     "20011812"
@@ -645776,10 +645825,6 @@
                 [
                     "gmb",
                     "20002235"
-                ],
-                [
-                    "kmb",
-                    "727AA8B21AB74300"
                 ],
                 [
                     "kmb",
@@ -658510,6 +658555,10 @@
                 [
                     "lightRail",
                     "LR160"
+                ],
+                [
+                    "ctb",
+                    "003257"
                 ]
             ],
             "20001403":[
@@ -661952,10 +662001,6 @@
                 [
                     "kmb",
                     "145AA374D8CB7123"
-                ],
-                [
-                    "kmb",
-                    "727AA8B21AB74300"
                 ],
                 [
                     "kmb",
@@ -672776,10 +672821,6 @@
                 [
                     "mtr",
                     "TUM"
-                ],
-                [
-                    "ctb",
-                    "003361"
                 ]
             ],
             "20011946":[
@@ -737378,24 +737419,6 @@
                     "A60AE774B09A5E44"
                 ]
             ],
-            "727AA8B21AB74300":[
-                [
-                    "ctb",
-                    "003731"
-                ],
-                [
-                    "kmb",
-                    "145AA374D8CB7123"
-                ],
-                [
-                    "gmb",
-                    "20002235"
-                ],
-                [
-                    "kmb",
-                    "91481C9100917BA7"
-                ]
-            ],
             "728473DC37894BC6":[
                 [
                     "ctb",
@@ -749794,10 +749817,6 @@
                 [
                     "gmb",
                     "20002235"
-                ],
-                [
-                    "kmb",
-                    "727AA8B21AB74300"
                 ]
             ],
             "914D0783CAF2B89A":[
@@ -781496,10 +781515,6 @@
                 [
                     "mtr",
                     "TUM"
-                ],
-                [
-                    "ctb",
-                    "003361"
                 ]
             ],
             "DBEA3F848C7981F2":[
@@ -790836,6 +790851,10 @@
                 [
                     "lightRail",
                     "LR160"
+                ],
+                [
+                    "ctb",
+                    "003257"
                 ]
             ],
             "F31B9B0CD79FCC8F":[
@@ -804732,6 +804751,10 @@
                 [
                     "lightRail",
                     "LR160"
+                ],
+                [
+                    "ctb",
+                    "003257"
                 ]
             ],
             "K58-U120":[
@@ -809421,6 +809444,10 @@
             "LR160":[
                 [
                     "ctb",
+                    "003257"
+                ],
+                [
+                    "ctb",
                     "003266"
                 ],
                 [
@@ -811368,10 +811395,6 @@
                 [
                     "kmb",
                     "0678C85600B1A019"
-                ],
-                [
-                    "ctb",
-                    "003361"
                 ]
             ],
             "TWH":[
@@ -1477544,8 +1477567,8 @@
                 "zh":"未有路線資訊"
             },
             "50K":{
-                "en":"Service on specified day - Route Details TBD",
-                "zh":"特定日子服務 - 未有路線資訊"
+                "en":"Service on specified day",
+                "zh":"特定日子服務"
             },
             "50R":{
                 "en":"Service on specified day",
