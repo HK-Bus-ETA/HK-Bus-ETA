@@ -1238859,7 +1238859,7 @@
                 "VJ8":{}
             },
             "closing":"01:23",
-            "facilities":8605188589,
+            "facilities":9678930413,
             "fares":{
                 "ADM":{
                     "octo_adult":15.8,
@@ -1477677,10 +1477677,6 @@
             "43R":{
                 "en":"Route Details TBD",
                 "zh":"未有路線資訊"
-            },
-            "50K":{
-                "en":"Service on specified day",
-                "zh":"特定日子服務"
             },
             "50R":{
                 "en":"Service on specified day",
