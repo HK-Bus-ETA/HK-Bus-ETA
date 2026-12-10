@@ -1990,7 +1990,8 @@ def add_discounted_fare_rules():
         "101R": joyyou_excluded_data,
         "102R": joyyou_excluded_data,
         "61R": joyyou_excluded_data,
-        "88R": joyyou_excluded_data
+        "88R": joyyou_excluded_data,
+        "SP12": joyyou_excluded_data
     }
     DISCOUNTED_FARE_RULES["nlb"] = {}
     DISCOUNTED_FARE_RULES["mtr-bus"] = {}
@@ -2005,6 +2006,9 @@ def add_discounted_fare_rules():
                     DISCOUNTED_FARE_RULES[co][route] = joyyou_excluded_data
 
         if "kmb" in co_list and route.startswith("PB"):
+            DISCOUNTED_FARE_RULES["kmb"][route] = joyyou_excluded_data
+
+        if "kmb" in co_list and route.startswith("PN"):
             DISCOUNTED_FARE_RULES["kmb"][route] = joyyou_excluded_data
 
         if "kmb" in co_list and route.startswith("P"):
