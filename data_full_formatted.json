@@ -812199,6 +812199,11 @@
                 "joyyou":{
                     "rate":1.0
                 }
+            },
+            "SP12":{
+                "joyyou":{
+                    "rate":1.0
+                }
             }
         },
         "kmb":{
@@ -1480988,6 +1480993,28 @@
             "name":{
                 "en":"FL Hwy-Bus Interchange",
                 "zh":"粉嶺公路-粉嶺公路轉車站"
+            }
+        },
+        {
+            "key":"K703F",
+            "location":{
+                "lat":22.31862,
+                "lng":114.20677
+            },
+            "name":{
+                "en":"Central Kowloon Bypass (Kowloon Bay Section) near Kai Tak Hospital",
+                "zh":"中九龍繞道(九龍灣段)近啟德醫院"
+            }
+        },
+        {
+            "key":"H128F2",
+            "location":{
+                "lat":22.283462269,
+                "lng":114.136478738
+            },
+            "name":{
+                "en":"Pok Fu Lam Road outside Haking Wong Building, University of Hong Kong",
+                "zh":"薄扶林道近黃克競樓"
             }
         },
         {
