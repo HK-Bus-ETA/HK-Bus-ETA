@@ -1372,6 +1372,8 @@
         "PN2",
         "PN3",
         "PN4",
+        "PN5",
+        "PN6",
         "R11",
         "R22",
         "R33",
@@ -360052,6 +360054,62 @@
                     "zh":"香港故宮文化博物館"
                 },
                 "route":"PN4",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN5+99+Hyatt Centric Victoria Harbour Hong Kong+MA WAN(PAK YAN ROAD)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Ma Wan(Pak Yan Road)",
+                    "zh":"馬灣(珀欣路)"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Hyatt Centric Victoria Harbour Hong Kong",
+                    "zh":"北角香港維港凱悅尚萃酒店"
+                },
+                "route":"PN5",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN6+99+Avenue of Stars+MTR TSUEN WAN WEST STATION":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"MTR Tsuen Wan West Station",
+                    "zh":"荃灣西站"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Avenue of Stars",
+                    "zh":"星光大道"
+                },
+                "route":"PN6",
                 "serviceType":"99",
                 "stops":{
                     "kmb":[
@@ -734832,6 +734890,14 @@
                 "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
             },
             "PN4":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN5":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN6":{
                 "en":"Evening Pet Bus 🐾 - Route Details TBD",
                 "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
             },
