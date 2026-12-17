@@ -1368,6 +1368,12 @@
         "PB3",
         "PB4",
         "PB5",
+        "PN10",
+        "PN11",
+        "PN12",
+        "PN7",
+        "PN8",
+        "PN9",
         "R11",
         "R22",
         "R33",
@@ -16123,7 +16129,7 @@
             "I":[
                 "001837",
                 "002672",
-                "003482",
+                "003304",
                 "003540",
                 "001854",
                 "001766",
@@ -16185,7 +16191,7 @@
                 "002714",
                 "002715",
                 "002672",
-                "003482",
+                "003304",
                 "003550",
                 "001837"
             ]
@@ -16194,7 +16200,7 @@
             "I":[
                 "001837",
                 "002672",
-                "003482",
+                "003304",
                 "003540",
                 "001854",
                 "001766",
@@ -16260,7 +16266,7 @@
                 "002714",
                 "002715",
                 "002672",
-                "003482",
+                "003304",
                 "003550",
                 "001837"
             ]
@@ -16293,7 +16299,7 @@
             "I":[
                 "001837",
                 "002672",
-                "003482",
+                "003304",
                 "003540",
                 "001854",
                 "001766",
@@ -16337,7 +16343,7 @@
                 "002714",
                 "002715",
                 "002672",
-                "003482",
+                "003304",
                 "003550",
                 "001837"
             ]
@@ -18627,8 +18633,72 @@
             ]
         },
         "N20":{
-            "I":[],
+            "I":[
+                "001603",
+                "001777",
+                "001692",
+                "001595",
+                "001424",
+                "001585",
+                "001775",
+                "001559",
+                "001561",
+                "001565",
+                "001567",
+                "001568",
+                "001569",
+                "001570",
+                "001571",
+                "001587",
+                "003302",
+                "001807",
+                "001478",
+                "001397",
+                "002985",
+                "002986",
+                "003326",
+                "003580",
+                "003708",
+                "003612",
+                "003880",
+                "003884",
+                "003535",
+                "003907",
+                "003519"
+            ],
             "O":[
+                "003519",
+                "003790",
+                "003520",
+                "003890",
+                "003877",
+                "003885",
+                "003708",
+                "003612",
+                "003504",
+                "003911",
+                "001811",
+                "001812",
+                "001813",
+                "003330",
+                "001531",
+                "003331",
+                "001477",
+                "003301",
+                "001541",
+                "001542",
+                "001543",
+                "001544",
+                "003334",
+                "001817",
+                "003152",
+                "001551",
+                "001553",
+                "001396",
+                "001423",
+                "002878",
+                "003511",
+                "003512",
                 "001603",
                 "001777",
                 "001692",
@@ -303674,6 +303744,125 @@
                     ]
                 }
             },
+            "A26+98+Airport (via HZMB Hong Kong Port)+Yau Tong":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Yau Tong",
+                    "zh":"油塘"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "route":"A26",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001837",
+                        "002672",
+                        "003304",
+                        "003540",
+                        "001854",
+                        "001766",
+                        "001523",
+                        "001688",
+                        "001696",
+                        "001697",
+                        "003293",
+                        "003354",
+                        "001659",
+                        "001660",
+                        "001661",
+                        "001799",
+                        "003823",
+                        "003824",
+                        "001743",
+                        "001744",
+                        "001745",
+                        "001781",
+                        "001746",
+                        "001782",
+                        "001783",
+                        "001748",
+                        "001815",
+                        "001798",
+                        "001749",
+                        "001750",
+                        "001789",
+                        "001790",
+                        "001791",
+                        "001792"
+                    ]
+                }
+            },
+            "A26+98+Yau Tong+Airport (via HZMB Hong Kong Port)":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Yau Tong",
+                    "zh":"油塘"
+                },
+                "route":"A26",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001792",
+                        "001793",
+                        "001794",
+                        "001795",
+                        "001713",
+                        "001714",
+                        "001717",
+                        "001715",
+                        "001716",
+                        "001719",
+                        "002702",
+                        "001663",
+                        "001787",
+                        "001788",
+                        "001756",
+                        "001666",
+                        "001667",
+                        "003571",
+                        "003572",
+                        "001525",
+                        "001695",
+                        "001690",
+                        "001725",
+                        "001853",
+                        "001844",
+                        "002714",
+                        "002715",
+                        "002672",
+                        "003304",
+                        "003550",
+                        "001837"
+                    ]
+                }
+            },
             "A28+1+Airport (Ground Transportation Centre)+LOHAS Park":{
                 "bound":{
                     "ctb":"I"
@@ -304003,6 +304192,129 @@
                         "002715",
                         "002672",
                         "003482",
+                        "003550",
+                        "001837"
+                    ]
+                }
+            },
+            "A28+98+Airport (via HZMB Hong Kong Port)+LOHAS Park":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"LOHAS Park",
+                    "zh":"日出康城"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "route":"A28",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001837",
+                        "002672",
+                        "003304",
+                        "003540",
+                        "001854",
+                        "001766",
+                        "001523",
+                        "001688",
+                        "001696",
+                        "001697",
+                        "001653",
+                        "001652",
+                        "001780",
+                        "001788",
+                        "003498",
+                        "003499",
+                        "003500",
+                        "002701",
+                        "003068",
+                        "002705",
+                        "001677",
+                        "001678",
+                        "003234",
+                        "001823",
+                        "001763",
+                        "001764",
+                        "001824",
+                        "001825",
+                        "001826",
+                        "003160",
+                        "003225",
+                        "002919",
+                        "002928",
+                        "002929",
+                        "003329"
+                    ]
+                }
+            },
+            "A28+98+LOHAS Park+Airport (via HZMB Hong Kong Port)":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"LOHAS Park",
+                    "zh":"日出康城"
+                },
+                "route":"A28",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "003329",
+                        "002919",
+                        "002928",
+                        "002929",
+                        "002930",
+                        "002931",
+                        "001818",
+                        "002918",
+                        "002917",
+                        "001728",
+                        "001684",
+                        "003825",
+                        "001675",
+                        "002699",
+                        "002700",
+                        "002701",
+                        "003068",
+                        "003494",
+                        "003495",
+                        "003496",
+                        "001779",
+                        "001654",
+                        "001525",
+                        "001695",
+                        "001690",
+                        "001725",
+                        "001853",
+                        "001844",
+                        "002714",
+                        "002715",
+                        "002672",
+                        "003304",
                         "003550",
                         "001837"
                     ]
@@ -304984,6 +305296,107 @@
                         "002715",
                         "002672",
                         "003482",
+                        "003550",
+                        "001837"
+                    ]
+                }
+            },
+            "A29+98+Airport (via HZMB Hong Kong Port)+Tseung Kwan O (Po Lam)":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Tseung Kwan O (Po Lam)",
+                    "zh":"將軍澳 (寶琳)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "route":"A29",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001837",
+                        "002672",
+                        "003304",
+                        "003540",
+                        "001854",
+                        "001766",
+                        "001767",
+                        "001734",
+                        "001523",
+                        "001688",
+                        "001696",
+                        "001697",
+                        "001505",
+                        "001506",
+                        "001507",
+                        "001508",
+                        "001509",
+                        "001670",
+                        "003595",
+                        "001752",
+                        "001736",
+                        "001737",
+                        "001753",
+                        "001700"
+                    ]
+                }
+            },
+            "A29+98+Tseung Kwan O (Po Lam)+Airport (via HZMB Hong Kong Port)":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Airport (via HZMB Hong Kong Port)",
+                    "zh":"機場 (經港珠澳大橋香港口岸)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tseung Kwan O (Po Lam)",
+                    "zh":"將軍澳 (寶琳)"
+                },
+                "route":"A29",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001700",
+                        "002908",
+                        "001672",
+                        "001726",
+                        "001727",
+                        "001754",
+                        "003589",
+                        "001494",
+                        "001495",
+                        "001500",
+                        "001695",
+                        "001690",
+                        "001524",
+                        "001761",
+                        "001765",
+                        "001725",
+                        "001853",
+                        "002714",
+                        "002715",
+                        "002672",
+                        "003304",
                         "003550",
                         "001837"
                     ]
@@ -349065,6 +349478,89 @@
                     ]
                 }
             },
+            "N20+98+Tai Kok Tsui (Island Harbourview)+Kai Tak (Muk On Street)":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Kai Tak (Muk On Street)",
+                    "zh":"啟德 (沐安街)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tai Kok Tsui (Island Harbourview)",
+                    "zh":"大角咀 (維港灣)"
+                },
+                "route":"N20",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "003519",
+                        "003790",
+                        "003520",
+                        "003890",
+                        "003877",
+                        "003885",
+                        "003708",
+                        "003612",
+                        "003504",
+                        "003911",
+                        "001811",
+                        "001812",
+                        "001813",
+                        "003330",
+                        "001531",
+                        "003331",
+                        "001477",
+                        "003301",
+                        "001541",
+                        "001542",
+                        "001543",
+                        "001544",
+                        "003334",
+                        "001817",
+                        "003152",
+                        "001551",
+                        "001553",
+                        "001396",
+                        "001423",
+                        "002878",
+                        "003511",
+                        "003512",
+                        "001603",
+                        "001777",
+                        "001692",
+                        "001595",
+                        "001424",
+                        "001585",
+                        "003596",
+                        "003597",
+                        "002717",
+                        "002718",
+                        "002875",
+                        "003061",
+                        "003062",
+                        "003406",
+                        "003063",
+                        "001572",
+                        "001573",
+                        "002976",
+                        "003709",
+                        "003795",
+                        "003370",
+                        "003537",
+                        "003705",
+                        "003507"
+                    ]
+                }
+            },
             "N21+1+Airport (Ground Transportation Centre)+Tsim Sha Tsui (Star Ferry)":{
                 "bound":{
                     "ctb":"I"
@@ -360012,6 +360508,174 @@
                         "9774D8AAAD859409",
                         "B26B63709D8A7DFA",
                         "E4415E645A9914EF"
+                    ]
+                }
+            },
+            "PN10+99+HANG HAU (MING SHING STREET)+Avenue of Stars":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Avenue of Stars",
+                    "zh":"星光大道"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Hang Hau (Ming Shing Street)",
+                    "zh":"坑口 (名成街)"
+                },
+                "route":"PN10",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN11+99+YOHO MALL (YUEN LONG)+Hyatt Centric Victoria Harbour Hong Kong":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Hyatt Centric Victoria Harbour Hong Kong",
+                    "zh":"香港維港凱悅尚萃酒店"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Yoho Mall (Yuen Long)",
+                    "zh":"元朗 形點"
+                },
+                "route":"PN11",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN12+99+PAK SHEK KOK (FO YIN ROAD)+Avenue of Stars":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Avenue of Stars",
+                    "zh":"星光大道"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Pak Shek Kok (Fo Yin Road)",
+                    "zh":"白石角(科研路)"
+                },
+                "route":"PN12",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN7+99+METRO CITY+CENTRAL FERRY PIER":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Central Ferry Pier",
+                    "zh":"中環碼頭"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Metro City",
+                    "zh":"寶琳新都城"
+                },
+                "route":"PN7",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN8+99+Hong Kong Palace Museum+AVENUE OF STAR":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Avenue of Star",
+                    "zh":"星光大道"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Hong Kong Palace Museum",
+                    "zh":"東涌站"
+                },
+                "route":"PN8",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "PN9+99+Manhattan Hill+Hyatt Centric Victoria Harbour Hong Kong":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Hyatt Centric Victoria Harbour Hong Kong",
+                    "zh":"北角香港維港凱悅尚萃酒店"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Manhattan Hill",
+                    "zh":"曼克頓山"
+                },
+                "route":"PN9",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
                     ]
                 }
             },
@@ -391133,6 +391797,26 @@
                 "name":{
                     "en":"LOHAS Park",
                     "zh":"日出康城"
+                }
+            },
+            "003330":{
+                "location":{
+                    "lat":22.314557902091,
+                    "lng":114.18809406053
+                },
+                "name":{
+                    "en":"Hung Fook Street, To Kwa Wan Road",
+                    "zh":"鴻福街, 土瓜灣道"
+                }
+            },
+            "003331":{
+                "location":{
+                    "lat":22.308403042091,
+                    "lng":114.18764357053
+                },
+                "name":{
+                    "en":"Man Yue Street, Ma Tau Wai Road",
+                    "zh":"民裕街, 馬頭圍道"
                 }
             },
             "003332":{
@@ -734773,6 +735457,30 @@
             "PB5":{
                 "en":"Pet Bus 🐾",
                 "zh":"寵物巴士團 🐾"
+            },
+            "PN10":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN11":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN12":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN7":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN8":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
+            },
+            "PN9":{
+                "en":"Evening Pet Bus 🐾 - Route Details TBD",
+                "zh":"夜間寵物巴士團 🐾 - 未有路線資訊"
             },
             "SP1":{
                 "en":"On Specific Day Only",
