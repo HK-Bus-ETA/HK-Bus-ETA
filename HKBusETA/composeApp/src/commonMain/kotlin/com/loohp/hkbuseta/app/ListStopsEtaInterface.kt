@@ -381,7 +381,7 @@ fun ListStopsEtaInterface(
     selectedStopState: MutableIntState,
     selectedBranchState: MutableState<Route>,
     alternateStopNamesShowingState: MutableState<Boolean>,
-    possibleBidirectionalSectionFare: Boolean = false,
+    sectionFareReminders: List<BilingualText> = emptyList(),
     alertCheckRoute: Boolean = false,
     floatingActions: (@Composable BoxScope.(LazyListState) -> Unit)? = null,
     timesStartIndexState: MutableIntState = remember { mutableIntStateOf(1) },
@@ -597,7 +597,7 @@ fun ListStopsEtaInterface(
                                             type = type,
                                             selectedStopState = selectedStopState,
                                             selectedBranchState = selectedBranchState,
-                                            possibleBidirectionalSectionFare = possibleBidirectionalSectionFare,
+                                            sectionFareReminders = sectionFareReminders,
                                             alertCheckRoute = alertCheckRoute,
                                             alternateStopNames = alternateStopNames,
                                             index = i + 1,
@@ -1150,7 +1150,7 @@ fun StopEntry(
     type: ListStopsInterfaceType,
     selectedStopState: MutableIntState,
     selectedBranchState: MutableState<Route>,
-    possibleBidirectionalSectionFare: Boolean,
+    sectionFareReminders: List<BilingualText>,
     alertCheckRoute: Boolean,
     alternateStopNames: ImmutableState<ImmutableList<Registry.NearbyStopSearchResult>?>,
     index: Int,
@@ -1222,7 +1222,7 @@ fun StopEntry(
                     type = type,
                     selectedStopState = selectedStopState,
                     selectedBranchState = selectedBranchState,
-                    possibleBidirectionalSectionFare = possibleBidirectionalSectionFare,
+                    sectionFareReminders = sectionFareReminders,
                     alertCheckRoute = alertCheckRoute,
                     index = index,
                     allStops = allStops,
@@ -1443,7 +1443,7 @@ fun StopEntryExpansion(
     type: ListStopsInterfaceType,
     selectedStopState: MutableIntState,
     selectedBranchState: MutableState<Route>,
-    possibleBidirectionalSectionFare: Boolean,
+    sectionFareReminders: List<BilingualText>,
     alertCheckRoute: Boolean,
     index: Int,
     allStops: ImmutableList<Registry.StopData>,
@@ -1506,7 +1506,7 @@ fun StopEntryExpansion(
                 instance = instance,
                 selectedStopState = selectedStopState,
                 selectedBranchState = selectedBranchState,
-                possibleBidirectionalSectionFare = possibleBidirectionalSectionFare,
+                sectionFareReminders = sectionFareReminders,
                 alertCheckRoute = alertCheckRoute,
                 index = index,
                 allStops = allStops,
@@ -1561,7 +1561,7 @@ fun StopEntryExpansionEta(
     instance: AppActiveContext,
     selectedStopState: MutableIntState,
     selectedBranchState: MutableState<Route>,
-    possibleBidirectionalSectionFare: Boolean,
+    sectionFareReminders: List<BilingualText>,
     alertCheckRoute: Boolean,
     index: Int,
     allStops: ImmutableList<Registry.StopData>,
@@ -1607,10 +1607,7 @@ fun StopEntryExpansionEta(
 
     val pipMode = rememberIsInPipMode(instance)
 
-    val alerts by remember(possibleBidirectionalSectionFare, alertCheckRoute) { derivedStateOf { buildList {
-        if (possibleBidirectionalSectionFare) {
-            add((if (Shared.language == "en") "Possible Two-way Section Fare" else "留意雙向分段收費").asAnnotatedString())
-        }
+    val alerts by remember(alertCheckRoute, co) { derivedStateOf { buildList {
         if (alertCheckRoute) {
             add((if (Shared.language == "en") "Check Actual Route on Bus" else "留意巴士實際路線").asAnnotatedString(SpanStyle(fontWeight = FontWeight.Bold)))
         }
@@ -1696,6 +1693,16 @@ fun StopEntryExpansionEta(
                         lineHeight = 1.3F.em,
                         text = "${if (Shared.language == "en") "Holiday Fare: " else "假日車費: "} $${calculatedHolidayFare.fare}$discountedHolidayFaresMarker"
                     )
+                }
+                if (selectedBranch in stopData.branchIds) {
+                    for (reminder in sectionFareReminders) {
+                        PlatformText(
+                            fontSize = 14.sp,
+                            lineHeight = 1.3F.em,
+                            fontWeight = FontWeight.SemiBold,
+                            text = reminder[Shared.language]
+                        )
+                    }
                 }
                 for (alert in alerts) {
                     PlatformText(

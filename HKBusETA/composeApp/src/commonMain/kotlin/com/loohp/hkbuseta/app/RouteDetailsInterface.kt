@@ -68,6 +68,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,14 +78,19 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -108,6 +114,7 @@ import com.loohp.hkbuseta.common.appcontext.AppIntent
 import com.loohp.hkbuseta.common.appcontext.AppScreen
 import com.loohp.hkbuseta.common.appcontext.ReduceDataOmitted
 import com.loohp.hkbuseta.common.objects.BilingualText
+import com.loohp.hkbuseta.common.objects.RouteFareKey
 import com.loohp.hkbuseta.common.objects.Operator
 import com.loohp.hkbuseta.common.objects.OriginData
 import com.loohp.hkbuseta.common.objects.RecentSortMode
@@ -144,6 +151,8 @@ import com.loohp.hkbuseta.common.objects.withEn
 import com.loohp.hkbuseta.common.services.AlightReminderService
 import com.loohp.hkbuseta.common.shared.BASE_URL
 import com.loohp.hkbuseta.common.shared.Registry
+import com.loohp.hkbuseta.common.shared.RouteFareRepository
+import com.loohp.hkbuseta.common.shared.RouteFareResult
 import com.loohp.hkbuseta.common.shared.Shared
 import com.loohp.hkbuseta.common.utils.IO
 import com.loohp.hkbuseta.common.utils.Immutable
@@ -173,7 +182,7 @@ import com.loohp.hkbuseta.compose.Fullscreen
 import com.loohp.hkbuseta.compose.FullscreenExit
 import com.loohp.hkbuseta.compose.IconPainterLayer
 import com.loohp.hkbuseta.compose.NotificationImportant
-import com.loohp.hkbuseta.compose.PhotoCamera
+import com.loohp.hkbuseta.compose.Paid
 import com.loohp.hkbuseta.compose.PlatformButton
 import com.loohp.hkbuseta.compose.PlatformCircularProgressIndicator
 import com.loohp.hkbuseta.compose.PlatformFilledTonalIconToggleButton
@@ -233,7 +242,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 
 enum class StopsTabItemType {
-    STOPS, TIMES, TRAFFIC_SNAPSHOTS, NOTICES, TIMETABLE
+    STOPS, TIMES, FARES, NOTICES, TIMETABLE
 }
 
 @Immutable
@@ -268,9 +277,9 @@ val busListStopsTabItem = listOf(
         type = StopsTabItemType.TIMES
     ),
     ListStopsTabItem(
-        title = "快拍" withEn "Traffic",
-        icon = { PlatformIcons.Filled.PhotoCamera },
-        type = StopsTabItemType.TRAFFIC_SNAPSHOTS
+        title = "車費" withEn "Fares",
+        icon = { PlatformIcons.Outlined.Paid },
+        type = StopsTabItemType.FARES
     ),
     ListStopsTabItem(
         title = "公告" withEn "Notices",
@@ -379,9 +388,7 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
     val color by ComposeShared.rememberOperatorColor(rawColor, Operator.CTB.getOperatorColor(Color.White).takeIf { route.route!!.isKmbCtbJoint })
 
     var notices: List<RouteNotice>? by remember { mutableStateOf(null) }
-    var ctbHasTwoWaySectionFare by remember { mutableStateOf(false) }
     val importantNoticeCount by remember { derivedStateOf { notices?.count { it.importance == RouteNoticeImportance.IMPORTANT }?: 0 } }
-    val possibleBidirectionalSectionFare by remember { derivedStateOf { co == Operator.NLB || ctbHasTwoWaySectionFare || notices?.any { it.title.en.lowercase().contains("section fare") || it.title.zh.contains("分段收費") } == true } }
 
     val alertCheckRoute by remember { derivedStateOf { route.route!!.getSpecialRouteAlerts(instance).contains(SpecialRouteAlerts.CheckRoute) } }
 
@@ -410,10 +417,39 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
 
     val launchedWithStop = remember { route.stopInfo != null || instance.compose.data.containsKey("scrollToStop") || instance.compose.data.containsKey("stopId") }
 
-    val listStopsTabItem by remember { derivedStateOf { listStopsTabItem(co) } }
+    val fareKey = RouteFareKey.from(selectedBranch, co)
+    var fareResult by remember(fareKey) { mutableStateOf<RouteFareResult?>(null) }
+    var fareAttempt by remember(fareKey) { mutableIntStateOf(0) }
+    val fareDocument = (fareResult as? RouteFareResult.Available)?.document
+    val twoWaySectionFares = remember(fareDocument, selectedBranch) {
+        fareDocument?.twoWaySectionFaresFor(selectedBranch).orEmpty()
+    }
+    val sectionFareReminders = remember(twoWaySectionFares) {
+        buildList {
+            if (twoWaySectionFares.any { it.tapAgain != null }) add(tapAgainSectionFareReminder)
+            if (twoWaySectionFares.any { it.tellDriver }) add(tellDriverSectionFareReminder)
+        }
+    }
+    val stopSectionFareReminders = remember(sectionFareReminders) {
+        sectionFareReminders.map { reminder ->
+            if (reminder == tellDriverSectionFareReminder) {
+                "留意雙向分段收費" withEn "Possible two-way section fare"
+            } else {
+                reminder
+            }
+        }
+    }
+    val hasTwoWaySectionFare = sectionFareReminders.isNotEmpty()
+    val hasTrafficSubtab = !co.isTrain && !co.isFerry
+    val allTabs = listStopsTabItem(co)
+    val listStopsTabItem = if (fareKey == null) allTabs.filterNot { it.type == StopsTabItemType.FARES } else allTabs
+    val legacyPage = instance.compose.data["page"] as? Int ?: 0
+    val savedTab = instance.compose.data["routeDetailsTab"] as? String
+    val legacyTraffic = savedTab == null && hasTrafficSubtab && allTabs.getOrNull(legacyPage)?.type == StopsTabItemType.FARES
+    val initialTab = savedTab ?: if (legacyTraffic) StopsTabItemType.TIMES.name else allTabs.getOrNull(legacyPage)?.type?.name
 
     val pagerState = rememberPagerState(
-        initialPage = (instance.compose.data["page"] as? Int?: 0).coerceAtMost(listStopsTabItem.size - 1)
+        initialPage = listStopsTabItem.indexOfFirst { it.type.name == initialTab }.coerceAtLeast(0)
     ) { listStopsTabItem.size }
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
@@ -426,6 +462,7 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
 
     val timesStartIndexState = remember { mutableIntStateOf(1) }
     val timesInitState = remember { mutableStateOf(false) }
+    var showTraffic by rememberSaveable { mutableStateOf(legacyTraffic) }
 
     val optAlightReminderService by AlightReminderService.currentInstance.collectAsStateMultiplatform()
     val alightReminderService by remember { derivedStateOf { optAlightReminderService.value } }
@@ -434,22 +471,22 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
     val alternateStopNamesShowing = Shared.alternateStopNamesShowingState.collectAsStateMultiplatform { Registry.getInstance(instance).setAlternateStopNames(it, instance) }
 
     var waypoints by remember { mutableStateOf(if (co.isTrain) route.defaultWaypoints(instance) else selectedBranch.defaultWaypoints(instance)) }
-    var trafficSnapshots: Array<out List<TrafficSnapshotPoint>>? by remember { mutableStateOf(null) }
-    var trafficSnapshotsLoading by remember { mutableStateOf(true) }
+    var trafficSnapshots: Array<out List<TrafficSnapshotPoint>>? by remember(allStops, selectedBranch) { mutableStateOf(null) }
+    var trafficSnapshotsLoading by remember(allStops, selectedBranch) { mutableStateOf(hasTrafficSubtab) }
 
     var pinnedSectionSize: IntSize by remember { mutableStateOf(IntSize.Zero) }
 
     LaunchedEffect (allStops, selectedBranch) {
-        CoroutineScope(Dispatchers.IO).launch {
-            val waypointsAsync = Registry.getInstance(instance).getRouteWaypoints(selectedBranch, allStops, instance).await()
-            withContext(Dispatchers.Main) {
-                waypoints = waypointsAsync
+        val registry = Registry.getInstance(instance)
+        val resolvedWaypoints = withContext(Dispatchers.IO) {
+            registry.getRouteWaypoints(selectedBranch, allStops, instance).await()
+        }
+        waypoints = resolvedWaypoints
+        if (hasTrafficSubtab) {
+            trafficSnapshots = withContext(Dispatchers.IO) {
+                registry.getRouteTrafficSnapshots(resolvedWaypoints)
             }
-            val asyncTrafficSnapshots = Registry.getInstance(instance).getRouteTrafficSnapshots(waypointsAsync)
-            withContext(Dispatchers.Main) {
-                trafficSnapshots = asyncTrafficSnapshots
-                trafficSnapshotsLoading = false
-            }
+            trafficSnapshotsLoading = false
         }
     }
     LaunchedEffect (route, routeNumber, co) {
@@ -474,7 +511,10 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
     )
 
     ChangedEffect (pagerState.currentPage) {
-        instance.compose.data["page"] = pagerState.currentPage
+        listStopsTabItem.getOrNull(pagerState.currentPage)?.type?.let { type ->
+            instance.compose.data["routeDetailsTab"] = type.name
+            instance.compose.data["page"] = allTabs.indexOfFirst { it.type == type }
+        }
     }
     LaunchedEffect (showingSimilarRoutes) {
         ScreenState.hasInterruptElement.value = showingSimilarRoutes
@@ -509,10 +549,8 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
     LaunchedEffect (Unit) {
         notices = Registry.getInstance(instance).getRouteNotices(route.route!!, instance)
     }
-    LaunchedEffect (Unit) {
-        if (co == Operator.CTB) {
-            Registry.getInstance(instance).getCtbHasTwoWaySectionFare(routeNumber) { ctbHasTwoWaySectionFare = it }
-        }
+    LaunchedEffect(fareKey, fareAttempt) {
+        fareResult = fareKey?.let { RouteFareRepository.shared.load(it) }
     }
     LaunchedEffect (route) {
         CoroutineScope(Dispatchers.IO).launch {
@@ -749,19 +787,38 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
                                 text = title[Shared.language]
                             )
                             when (type) {
-                                StopsTabItemType.TRAFFIC_SNAPSHOTS -> {
+                                StopsTabItemType.FARES -> {
                                     androidx.compose.animation.AnimatedVisibility(
-                                        visible = trafficSnapshotsLoading,
+                                        visible = hasTwoWaySectionFare,
                                         enter = fadeIn() + expandHorizontally(),
                                         exit = shrinkHorizontally() + fadeOut(),
                                     ) {
-                                        PlatformCircularProgressIndicator(
-                                            modifier = Modifier.size(autoFontSizeState.value.fontSize.dp - 1.dp),
-                                            color = Color(0xFFF9DE09),
-                                            strokeWidth = autoFontSizeState.value.fontSize.dp / 8,
-                                            trackColor = Color(0xFF797979),
-                                            strokeCap = StrokeCap.Round,
-                                        )
+                                        val badgeColor = platformLocalContentColor
+                                        val label = sectionFareReminders.joinToString(" · ") { it[Shared.language] }
+                                        Canvas(
+                                            modifier = Modifier
+                                                .size(autoFontSizeState.value.fontSize.dp)
+                                                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                                                .semantics { contentDescription = label }
+                                        ) {
+                                            val diameter = size.minDimension
+                                            val stroke = diameter * 0.08F
+                                            drawCircle(badgeColor, radius = (diameter - stroke) / 2F)
+                                            drawLine(
+                                                Color.Black,
+                                                start = center - Offset(0F, diameter * 0.21F),
+                                                end = center + Offset(0F, diameter * 0.07F),
+                                                strokeWidth = stroke,
+                                                cap = StrokeCap.Round,
+                                                blendMode = BlendMode.Clear,
+                                            )
+                                            drawCircle(
+                                                color = Color.Black,
+                                                radius = stroke / 2F,
+                                                center = center + Offset(0F, diameter * 0.23F),
+                                                blendMode = BlendMode.Clear,
+                                            )
+                                        }
                                     }
                                 }
                                 StopsTabItemType.NOTICES -> {
@@ -811,7 +868,8 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
         HorizontalPager(
             modifier = Modifier.weight(1F),
             state = pagerState,
-            userScrollEnabled = pagerScrollEnabled.value
+            userScrollEnabled = pagerScrollEnabled.value,
+            key = { listStopsTabItem[it].type }
         ) {
             Box(
                 modifier = Modifier
@@ -822,10 +880,47 @@ fun RouteDetailsInterface(instance: AppActiveContext) {
             ) {
                 val item = listStopsTabItem[it]
                 when (item.type) {
-                    StopsTabItemType.STOPS -> MapStopsInterface(instance, location, route, selectedStop, selectedBranchState, waypoints, possibleBidirectionalSectionFare, alertCheckRoute, isActiveReminderService, pagerScrollEnabled, alternateStopNamesShowing, pinnedSectionSize)
-                    StopsTabItemType.TIMES -> ListStopsEtaInterface(instance, ListStopsInterfaceType.TIMES, location, route, selectedStop, selectedBranchState, alternateStopNamesShowing, timesStartIndexState = timesStartIndexState, timesInitState = timesInitState)
-                    StopsTabItemType.TRAFFIC_SNAPSHOTS -> ListStopsEtaInterface(instance, ListStopsInterfaceType.TRAFFIC_SNAPSHOTS, location, route, selectedStop, selectedBranchState, alternateStopNamesShowing, waypoints = waypoints, trafficSnapshots = trafficSnapshots)
-                    StopsTabItemType.NOTICES -> NoticeInterface(instance, notices?.asImmutableList(), possibleBidirectionalSectionFare)
+                    StopsTabItemType.STOPS -> MapStopsInterface(instance, location, route, selectedStop, selectedBranchState, waypoints, stopSectionFareReminders, alertCheckRoute, isActiveReminderService, pagerScrollEnabled, alternateStopNamesShowing, pinnedSectionSize)
+                    StopsTabItemType.TIMES -> Column(Modifier.fillMaxSize()) {
+                        val subtabState = rememberSaveableStateHolder()
+                        if (hasTrafficSubtab) {
+                            val isEnglish = Shared.language == "en"
+                            PlatformTabRow(selectedTabIndex = if (showTraffic) 1 else 0) {
+                                PlatformTab(
+                                    selected = !showTraffic,
+                                    onClick = { showTraffic = false },
+                                    text = { PlatformText(if (isEnglish) "Journey Times" else "車程") }
+                                )
+                                PlatformTab(
+                                    selected = showTraffic,
+                                    onClick = { showTraffic = true },
+                                    text = { PlatformText(if (isEnglish) "Traffic Snapshots" else "交通快拍") }
+                                )
+                            }
+                        }
+                        if (hasTrafficSubtab && showTraffic) {
+                            if (trafficSnapshotsLoading) {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    PlatformCircularProgressIndicator()
+                                }
+                            } else {
+                                subtabState.SaveableStateProvider("traffic") {
+                                    ListStopsEtaInterface(instance, ListStopsInterfaceType.TRAFFIC_SNAPSHOTS, location, route, selectedStop, selectedBranchState, alternateStopNamesShowing, waypoints = waypoints, trafficSnapshots = trafficSnapshots)
+                                }
+                            }
+                        } else {
+                            subtabState.SaveableStateProvider("times") {
+                                ListStopsEtaInterface(instance, ListStopsInterfaceType.TIMES, location, route, selectedStop, selectedBranchState, alternateStopNamesShowing, timesStartIndexState = timesStartIndexState, timesInitState = timesInitState)
+                            }
+                        }
+                    }
+                    StopsTabItemType.FARES -> fareKey?.let { key ->
+                        RouteFaresInterface(instance, selectedBranch, key, fareResult, twoWaySectionFares) {
+                            fareResult = null
+                            fareAttempt++
+                        }
+                    }
+                    StopsTabItemType.NOTICES -> NoticeInterface(instance, notices?.asImmutableList(), hasTwoWaySectionFare)
                     StopsTabItemType.TIMETABLE -> TimetableInterface(instance, routeBranches.asImmutableList()) { color.let { if (darkMode) it else it.adjustBrightness(0.85F) } }
                 }
             }
@@ -891,7 +986,7 @@ fun MapStopsInterface(
     selectedStopState: MutableIntState,
     selectedBranchState: MutableState<Route>,
     waypoints: RouteWaypoints,
-    possibleBidirectionalSectionFare: Boolean,
+    sectionFareReminders: List<BilingualText>,
     alertCheckRoute: Boolean,
     isActiveReminderService: Boolean,
     pagerScrollEnabled: MutableState<Boolean>,
@@ -987,7 +1082,7 @@ fun MapStopsInterface(
                 }
             },
             bottom = { _ ->
-                ListStopsEtaInterface(instance, if (isActiveReminderService) ListStopsInterfaceType.ALIGHT_REMINDER else ListStopsInterfaceType.ETA, location, listRoute, selectedStopState, selectedBranchState, alternateStopNamesShowingState, possibleBidirectionalSectionFare, alertCheckRoute)
+                ListStopsEtaInterface(instance, if (isActiveReminderService) ListStopsInterfaceType.ALIGHT_REMINDER else ListStopsInterfaceType.ETA, location, listRoute, selectedStopState, selectedBranchState, alternateStopNamesShowingState, sectionFareReminders, alertCheckRoute)
             }
         )
     } else {
@@ -996,7 +1091,7 @@ fun MapStopsInterface(
                 .fillMaxSize()
                 .applyIf(composePlatform is ComposePlatform.AndroidPlatform) { consumeWindowInsets(WindowInsets.statusBars) }
         ) {
-            ListStopsEtaInterface(instance, if (isActiveReminderService) ListStopsInterfaceType.ALIGHT_REMINDER else ListStopsInterfaceType.ETA, location, listRoute, selectedStopState, selectedBranchState, alternateStopNamesShowingState, possibleBidirectionalSectionFare, alertCheckRoute)
+            ListStopsEtaInterface(instance, if (isActiveReminderService) ListStopsInterfaceType.ALIGHT_REMINDER else ListStopsInterfaceType.ETA, location, listRoute, selectedStopState, selectedBranchState, alternateStopNamesShowingState, sectionFareReminders, alertCheckRoute)
         }
     }
 }
