@@ -755,6 +755,7 @@
         "68F",
         "68K",
         "68M",
+        "68R",
         "68S",
         "68X",
         "69",
@@ -4850,6 +4851,38 @@
                 "002305",
                 "002302",
                 "002277"
+            ]
+        },
+        "260X":{
+            "I":[
+                "002378",
+                "002387",
+                "002175",
+                "002180",
+                "002241",
+                "002197",
+                "002353",
+                "003969",
+                "002417",
+                "002421",
+                "001074",
+                "001033",
+                "001032"
+            ],
+            "O":[
+                "001032",
+                "001031",
+                "001136",
+                "002423",
+                "003968",
+                "002350",
+                "002201",
+                "002252",
+                "002374",
+                "002179",
+                "002181",
+                "002386",
+                "002378"
             ]
         },
         "27":{
@@ -89818,6 +89851,74 @@
                         "F656A38D2A40F77D",
                         "3D040EE809057C6E",
                         "13A191322410A410"
+                    ]
+                }
+            },
+            "260X+98+Central (Exchange Square)+Stanley Plaza":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Stanley Plaza",
+                    "zh":"赤柱廣場"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central (Exchange Square)",
+                    "zh":"中環 (交易廣場)"
+                },
+                "route":"260X",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001032",
+                        "001031",
+                        "001136",
+                        "002423",
+                        "003968",
+                        "002350",
+                        "002201",
+                        "002252",
+                        "002374",
+                        "002179",
+                        "002181",
+                        "002386",
+                        "002378"
+                    ]
+                }
+            },
+            "260X+99+Central (Exchange Square)+Stanley Plaza":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Stanley Plaza",
+                    "zh":"赤柱廣場"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central (Exchange Square)",
+                    "zh":"中環 (交易廣場)"
+                },
+                "route":"260X",
+                "serviceType":"99",
+                "stops":{
+                    "ctb":[
+                        "999998",
+                        "999999"
                     ]
                 }
             },
@@ -212978,6 +213079,34 @@
                         "D893FD9E88E2A98D",
                         "81C7DC25FD107DD2",
                         "BAE59C318B0E0C63"
+                    ]
+                }
+            },
+            "68R+99+TAI TONG+YOHO MALL (YUEN LONG)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Yoho Mall (Yuen Long)",
+                    "zh":"元朗 形點"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tai Tong",
+                    "zh":"大棠"
+                },
+                "route":"68R",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
                     ]
                 }
             },
@@ -735216,6 +735345,10 @@
                 "en":"Service on specified day",
                 "zh":"特定日子服務"
             },
+            "260X":{
+                "en":"Service on specified day - Route Details TBD",
+                "zh":"特定日子服務 - 未有路線資訊"
+            },
             "347":{
                 "en":"Circular, Service on specified day",
                 "zh":"循環線 特定日子服務"
@@ -735401,6 +735534,10 @@
             "63R":{
                 "en":"On 29 Nov to 4 Dec Only",
                 "zh":"於11月29日至12月4日期間提供服務"
+            },
+            "68R":{
+                "en":"25, 26/12 - Route Details TBD",
+                "zh":"25, 26/12 - 未有路線資訊"
             },
             "71P":{
                 "en":"On 26/9/2026 mid-night only",
