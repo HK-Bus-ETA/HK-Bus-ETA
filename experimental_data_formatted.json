@@ -1291,6 +1291,7 @@
         "N23",
         "N237",
         "N241",
+        "N243",
         "N252",
         "N26",
         "N260",
@@ -1319,6 +1320,7 @@
         "N41X",
         "N42",
         "N42A",
+        "N43",
         "N44B",
         "N4A",
         "N4C",
@@ -350659,6 +350661,34 @@
                     ]
                 }
             },
+            "N243+99+TSING YI STATION+CHEUNG CHING (CIRCULAR)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Cheung Ching (Circular)",
+                    "zh":"長青(循環線)"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tsing Yi Station",
+                    "zh":"青衣站"
+                },
+                "route":"N243",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
             "N252+1+MEI FOO+TUEN MUN (SAM SHING ESTATE)":{
                 "bound":{
                     "kmb":"O"
@@ -354162,6 +354192,34 @@
                         "D1F2F468672FB541",
                         "BA2B81A1A81DB398",
                         "B63202433AD89E92"
+                    ]
+                }
+            },
+            "N43+99+TSUEN WAN STATION+TSING YI (CHEUNG WANG ESTATE)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Tsing Yi (Cheung Wang Estate)",
+                    "zh":"青衣(長宏邨)"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tsuen Wan Station",
+                    "zh":"荃灣站"
+                },
+                "route":"N43",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
                     ]
                 }
             },
@@ -735543,9 +735601,17 @@
                 "en":"Kowloon Bus Tour",
                 "zh":"九龍旅遊路線"
             },
+            "N243":{
+                "en":"Route Details TBD",
+                "zh":"未有路線資訊"
+            },
             "N272":{
                 "en":"On 1/1/2027 late night only - Route Details TBD",
                 "zh":"只於 1/1/2027 深夜 提供服務 - 未有路線資訊"
+            },
+            "N43":{
+                "en":"Route Details TBD",
+                "zh":"未有路線資訊"
             },
             "PB1":{
                 "en":"Pet Bus 🐾",
