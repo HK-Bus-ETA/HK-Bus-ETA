@@ -1328,8 +1328,11 @@
         "N4X",
         "N50",
         "N51S",
+        "N600",
+        "N603",
         "N619",
         "N64",
+        "N64P",
         "N680",
         "N691",
         "N72",
@@ -4144,6 +4147,7 @@
                 "003694",
                 "003695",
                 "003017",
+                "003018",
                 "003531",
                 "003019",
                 "003532",
@@ -18041,6 +18045,7 @@
                 "002438",
                 "003789",
                 "001475",
+                "001399",
                 "003301",
                 "001589",
                 "003559",
@@ -18050,6 +18055,7 @@
         },
         "H2":{
             "I":[
+                "001399",
                 "003445",
                 "003150",
                 "001817",
@@ -18077,6 +18083,8 @@
         },
         "H2K":{
             "I":[
+                "001399",
+                "001483",
                 "001481",
                 "003533",
                 "003772",
@@ -18096,6 +18104,8 @@
                 "002559",
                 "003789",
                 "001475",
+                "001399",
+                "001483",
                 "001481",
                 "003533",
                 "003772",
@@ -20760,6 +20770,7 @@
                 "003219",
                 "003430",
                 "002602",
+                "003988",
                 "002041",
                 "002031",
                 "001923",
@@ -66639,6 +66650,72 @@
                         "001402",
                         "002630",
                         "003549"
+                    ]
+                }
+            },
+            "20A+98+HSR West Kowloon Station (via: Mong Kok)+Kai Tak Cruise Terminal (via: Mong Kok)":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Kai Tak Cruise Terminal (via: Mong Kok)",
+                    "zh":"啟德郵輪碼頭 (經:旺角)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"HSR West Kowloon Station (via: Mong Kok)",
+                    "zh":"高鐵西九龍站 (經:旺角)"
+                },
+                "route":"20A",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "003549",
+                        "001403",
+                        "001401",
+                        "001402",
+                        "002630",
+                        "001399",
+                        "001483",
+                        "001546",
+                        "001817",
+                        "003152",
+                        "001551",
+                        "001553",
+                        "003696",
+                        "001774",
+                        "003693",
+                        "003694",
+                        "003695",
+                        "003017",
+                        "003018",
+                        "003531",
+                        "003019",
+                        "003532",
+                        "003053",
+                        "003932",
+                        "003933",
+                        "003709",
+                        "003795",
+                        "003370",
+                        "003537",
+                        "003705",
+                        "003507",
+                        "003611",
+                        "003884",
+                        "003891",
+                        "004000",
+                        "003534",
+                        "003535",
+                        "003907",
+                        "003519"
                     ]
                 }
             },
@@ -326348,6 +326425,55 @@
                     ]
                 }
             },
+            "H1+98+Central Ferry - Star Ferry+Tsim Sha Tsui":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Tsim Sha Tsui",
+                    "zh":"尖沙咀 ．落日飛車"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central Ferry - Star Ferry",
+                    "zh":"中環碼頭-天星小輪"
+                },
+                "route":"H1",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001171",
+                        "001032",
+                        "001040",
+                        "002741",
+                        "002743",
+                        "002745",
+                        "001075",
+                        "002707",
+                        "001051",
+                        "001025",
+                        "001136",
+                        "002481",
+                        "002467",
+                        "002438",
+                        "003789",
+                        "001475",
+                        "001399",
+                        "003301",
+                        "001589",
+                        "003559",
+                        "001588",
+                        "003445"
+                    ]
+                }
+            },
             "H2+1+Tsim Sha Tsui+Central Ferry - Star Ferry":{
                 "bound":{
                     "ctb":"I"
@@ -326378,6 +326504,47 @@
                 "serviceType":1,
                 "stops":{
                     "ctb":[
+                        "003445",
+                        "003150",
+                        "001817",
+                        "001553",
+                        "003533",
+                        "003772",
+                        "001403",
+                        "001402",
+                        "001587",
+                        "001476",
+                        "002570",
+                        "002964",
+                        "001171"
+                    ]
+                }
+            },
+            "H2+98+Tsim Sha Tsui+Central Ferry - Star Ferry":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Central Ferry - Star Ferry",
+                    "zh":"中環碼頭-天星小輪 ．落日飛車"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tsim Sha Tsui",
+                    "zh":"尖沙咀"
+                },
+                "route":"H2",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001399",
                         "003445",
                         "003150",
                         "001817",
@@ -326535,6 +326702,88 @@
                 "serviceType":1,
                 "stops":{
                     "ctb":[
+                        "001481",
+                        "003533",
+                        "003772",
+                        "001570",
+                        "001588",
+                        "001587",
+                        "003887",
+                        "001476",
+                        "002570",
+                        "001073",
+                        "001033",
+                        "001171"
+                    ]
+                }
+            },
+            "H2K+98+Central Ferry - Star Ferry+West Kowloon Cultural District (Circular)":{
+                "bound":{
+                    "ctb":"O"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"West Kowloon Cultural District (Circular)",
+                    "zh":"西九文化區 ．落日飛車 (循環線)"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central Ferry - Star Ferry",
+                    "zh":"中環碼頭-天星小輪 ．落日飛車"
+                },
+                "route":"H2K",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001171",
+                        "003809",
+                        "002559",
+                        "003789",
+                        "001475",
+                        "001399",
+                        "001483",
+                        "001481",
+                        "003533",
+                        "003772",
+                        "001570",
+                        "001588",
+                        "001587",
+                        "003887"
+                    ]
+                }
+            },
+            "H2K+98+West Kowloon Cultural District+Central Ferry - Star Ferry":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Central Ferry - Star Ferry",
+                    "zh":"中環碼頭-天星小輪 ．落日飛車"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"West Kowloon Cultural District",
+                    "zh":"西九文化區 ．落日飛車"
+                },
+                "route":"H2K",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "001399",
+                        "001483",
                         "001481",
                         "003533",
                         "003772",
@@ -354771,6 +355020,62 @@
                     ]
                 }
             },
+            "N600+99+CENTRAL (RUMSEY STREET)+ANDERSON":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Anderson",
+                    "zh":"安達臣"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central (Rumsey Street)",
+                    "zh":"中環(林士街)"
+                },
+                "route":"N600",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
+            "N603+99+CENTRAL (CENTRAL FERRY PIERS)+PING TIN":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Ping Tin",
+                    "zh":"平田"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Central (Central Ferry Piers)",
+                    "zh":"中環(渡輪碼頭)"
+                },
+                "route":"N603",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
+                    ]
+                }
+            },
             "N619+1+CENTRAL (MACAO FERRY)+SHUN LEE":{
                 "bound":{
                     "ctb":"O",
@@ -355038,6 +355343,34 @@
                         "FAC118A395652466",
                         "1A74AE460E7BEA16",
                         "FA265A8238AD5E8D"
+                    ]
+                }
+            },
+            "N64P+99+TAI PO MARKET STATION+NG TUNG CHAI (PAK NGAU SHEK)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Ng Tung Chai (Pak Ngau Shek)",
+                    "zh":"梧桐寨 (白牛石)"
+                },
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tai Po Market Station",
+                    "zh":"大埔墟站"
+                },
+                "route":"N64P",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
                     ]
                 }
             },
@@ -359755,6 +360088,51 @@
                         "003153",
                         "003192",
                         "003208"
+                    ]
+                }
+            },
+            "NB3+98+Shenzhen Bay Port+Tuen Mun Pier Head":{
+                "bound":{
+                    "ctb":"I"
+                },
+                "co":[
+                    "ctb"
+                ],
+                "dest":{
+                    "en":"Tuen Mun Pier Head",
+                    "zh":"屯門碼頭"
+                },
+                "fakeRoute":true,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Shenzhen Bay Port",
+                    "zh":"深圳灣口岸"
+                },
+                "route":"NB3",
+                "serviceType":"98",
+                "stops":{
+                    "ctb":[
+                        "003208",
+                        "003193",
+                        "003219",
+                        "003430",
+                        "002602",
+                        "003988",
+                        "002041",
+                        "002031",
+                        "001923",
+                        "003220",
+                        "003848",
+                        "001935",
+                        "001936",
+                        "001937",
+                        "002008",
+                        "002009",
+                        "003221",
+                        "003194"
                     ]
                 }
             },
@@ -735612,6 +735990,18 @@
             "N43":{
                 "en":"Route Details TBD",
                 "zh":"未有路線資訊"
+            },
+            "N600":{
+                "en":"On 1 January 2027 only - Route Details TBD",
+                "zh":"只在除夕夜服務 - 未有路線資訊"
+            },
+            "N603":{
+                "en":"On 1 January 2027 only - Route Details TBD",
+                "zh":"只在除夕夜服務 - 未有路線資訊"
+            },
+            "N64P":{
+                "en":"On 26/9/2026 mid-night only - Route Details TBD",
+                "zh":"只於 26/9/2026 凌晨　提供服務 - 未有路線資訊"
             },
             "PB1":{
                 "en":"Pet Bus 🐾",
