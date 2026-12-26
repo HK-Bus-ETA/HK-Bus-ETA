@@ -543,6 +543,7 @@
         "48X",
         "49",
         "49A",
+        "49E",
         "49M",
         "49P",
         "49S",
@@ -196390,6 +196391,36 @@
                         "1A37A52F97A04C81",
                         "5B5107DB7CE969DE",
                         "56579F66F45EDD3F"
+                    ]
+                }
+            },
+            "49E+99+TSEUNG KWAN O INDUSTRIAL ESTATE+TSING YI (CHEUNG WANG ESTATE)":{
+                "bound":{
+                    "kmb":"O"
+                },
+                "co":[
+                    "kmb"
+                ],
+                "dest":{
+                    "en":"Tsing Yi (Cheung Wang Estate)",
+                    "zh":"青衣(長宏邨)"
+                },
+                "fares":null,
+                "faresHoliday":null,
+                "freq":null,
+                "gtfsId":null,
+                "jt":null,
+                "nlbId":null,
+                "orig":{
+                    "en":"Tseung Kwan O Industrial Estate",
+                    "zh":"將軍澳工業邨"
+                },
+                "route":"49E",
+                "serviceType":"99",
+                "stops":{
+                    "kmb":[
+                        "ZZZZZZZZZZZZZZZY",
+                        "ZZZZZZZZZZZZZZZZ"
                     ]
                 }
             },
@@ -1479236,6 +1479267,10 @@
             "331S":{
                 "en":"Sun Bus(NR331S)",
                 "zh":"陽光巴士(NR331S)"
+            },
+            "49E":{
+                "en":"Route Details TBD",
+                "zh":"未有路線資訊"
             },
             "63R":{
                 "en":"On 29 Nov to 4 Dec Only",
