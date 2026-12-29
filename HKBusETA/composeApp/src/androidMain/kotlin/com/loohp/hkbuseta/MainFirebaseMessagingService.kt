@@ -43,7 +43,7 @@ class MainFirebaseMessagingService: FirebaseMessagingService() {
                 runBlocking { Shared.handleAlertRemoteNotification(payload["data"]!!, nonActiveAppContext) }
             }
             "Refresh" -> {
-                val registry = Registry.getInstance(nonActiveAppContext)
+                val registry = Registry.getInstanceCheckUpdate(nonActiveAppContext)
                 while (registry.state.value.isProcessing) {
                     TimeUnit.MILLISECONDS.sleep(100)
                 }

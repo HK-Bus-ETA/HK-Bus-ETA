@@ -39,7 +39,7 @@ class DailyUpdateWorker(
 
     override fun startWork(): ListenableFuture<Result> {
         return CoroutineScope(Dispatchers.IO).async {
-            val registry = Registry.getInstance(context.appContext)
+            val registry = Registry.getInstanceCheckUpdate(context.appContext)
             while (registry.state.value.isProcessing) {
                 TimeUnit.MILLISECONDS.sleep(100)
             }

@@ -71,12 +71,15 @@ import kotlinx.cinterop.useContents
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toNSDateComponents
 import kotlinx.serialization.json.Json
@@ -121,10 +124,9 @@ import platform.darwin.dispatch_get_main_queue
 import platform.posix.AF_INET
 import platform.posix.memcpy
 import platform.posix.memset
-import platform.posix.sleep
 import platform.posix.sockaddr_in
-import platform.posix.usleep
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -639,14 +641,15 @@ fun nextScheduledDataUpdateMillis(): Long {
     return com.loohp.hkbuseta.common.utils.nextScheduledDataUpdateMillis()
 }
 
-@OptIn(ExperimentalForeignApi::class)
 fun runDailyUpdate(onComplete: () -> Unit) {
-    val registry = Registry.getInstance(applicationAppContext)
-    while (registry.state.value.isProcessing) {
-        usleep(100000.convert())
+    CoroutineScope(Dispatchers.IO).launch {
+        val registry = Registry.getInstanceCheckUpdate(applicationAppContext)
+        while (registry.state.value.isProcessing) {
+            delay(100.milliseconds)
+        }
+        delay(2000.milliseconds)
+        withContext(Dispatchers.Main) { onComplete.invoke() }
     }
-    sleep(2.convert())
-    onComplete.invoke()
 }
 
 val String.ns get() = NSString.create(string = this)

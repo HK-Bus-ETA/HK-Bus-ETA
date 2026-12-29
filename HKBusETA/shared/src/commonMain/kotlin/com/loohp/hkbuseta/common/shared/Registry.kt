@@ -240,6 +240,17 @@ class Registry {
             }
         }
 
+        // getInstance only checks for updates when it creates the instance, this also checks if it is already in memory
+        fun getInstanceCheckUpdate(context: AppContext): Registry {
+            val registry = getInstance(context)
+            INSTANCE_LOCK.withLock {
+                if (!registry.state.value.isProcessing && currentTimeMillis() - registry.lastUpdateCheck > 30000) {
+                    registry.checkUpdate(context, false)
+                }
+            }
+            return registry
+        }
+
         fun getInstanceNoUpdateCheck(context: AppContext): Registry {
             INSTANCE_LOCK.withLock {
                 return INSTANCE.value?: Registry(context, true).apply { INSTANCE.value = this }
