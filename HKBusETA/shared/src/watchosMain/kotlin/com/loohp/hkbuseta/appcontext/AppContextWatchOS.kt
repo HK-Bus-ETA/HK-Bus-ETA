@@ -89,8 +89,10 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toNSDateComponents
 import kotlinx.serialization.json.Json
@@ -119,8 +121,6 @@ import platform.WatchKit.WKInterfaceDevice
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 import platform.posix.memcpy
-import platform.posix.sleep
-import platform.posix.usleep
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -528,14 +528,13 @@ fun invalidateCache(context: AppContext) {
     runBlocking { Shared.invalidateCache(context) }
 }
 
-@OptIn(ExperimentalForeignApi::class)
 fun runDailyUpdate(onComplete: () -> Unit) {
-    val registry = Registry.getInstance(applicationContext)
-    while (registry.state.value.isProcessing) {
-        usleep(100000.convert())
+    CoroutineScope(Dispatchers.IO).launch {
+        val registry = Registry.getInstanceCheckUpdate(applicationContext)
+        registry.state.first { !it.isProcessing }
+        delay(2_000)
+        withContext(Dispatchers.Main) { onComplete() }
     }
-    sleep(2.convert())
-    onComplete.invoke()
 }
 
 val remoteAlightReminderService: MutableNullableStateFlow<AlightReminderRemoteData> = MutableNullableStateFlow(null)

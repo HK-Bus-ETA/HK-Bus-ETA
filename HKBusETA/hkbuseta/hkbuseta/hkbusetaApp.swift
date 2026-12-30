@@ -165,25 +165,34 @@ func scheduleDailyRefresh(time: Int64? = nil) {
     let request = BGProcessingTaskRequest(identifier: "com.loohp.hkbuseta.dailyrefresh")
     request.requiresNetworkConnectivity = true
     let updateTime = time ?? AppContextCompose_iosKt.nextScheduledDataUpdateMillis()
-    request.earliestBeginDate = Date(timeIntervalSince1970: TimeInterval(updateTime))
-    if time == nil {
-        BGTaskScheduler.shared.getPendingTaskRequests { tasks in
-            if !tasks.contains(where: { $0.identifier == "com.loohp.hkbuseta.dailyrefresh" }) {
-                do {
-                    try BGTaskScheduler.shared.submit(request)
-                } catch {
-                    print("Could not schedule app refresh: \(error)")
-                }
-            }
-        }
-    } else {
+    let earliestBeginDate = Date(timeIntervalSince1970: TimeInterval(updateTime) / 1_000)
+    request.earliestBeginDate = earliestBeginDate
+
+    let submit = {
         do {
+            // Submitting the same identifier replaces the pending request.
             try BGTaskScheduler.shared.submit(request)
         } catch {
             print("Could not schedule app refresh: \(error)")
         }
     }
+
+    if time != nil {
+        submit()
+        return
+    }
+
+    BGTaskScheduler.shared.getPendingTaskRequests { tasks in
+        let hasEarlierRequest = tasks.contains {
+            $0.identifier == request.identifier &&
+                ($0.earliestBeginDate ?? .distantPast) <= earliestBeginDate
+        }
+        if !hasEarlierRequest {
+            submit()
+        }
+    }
 }
+
 
 func handleDailyRefresh(task: BGProcessingTask) {
     scheduleDailyRefresh()

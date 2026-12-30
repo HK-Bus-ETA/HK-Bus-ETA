@@ -55,8 +55,8 @@ android {
         applicationId = "com.loohp.hkbuseta"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1286
-        versionName = "2.8.0"
+        versionCode = 1290
+        versionName = "2.8.1"
         vectorDrawables {
             useSupportLibrary = true
         }

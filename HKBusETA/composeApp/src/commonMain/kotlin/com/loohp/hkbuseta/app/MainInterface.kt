@@ -90,7 +90,6 @@ import com.loohp.hkbuseta.common.utils.IO
 import com.loohp.hkbuseta.common.utils.ImmutableState
 import com.loohp.hkbuseta.common.utils.SmallSize
 import com.loohp.hkbuseta.common.utils.buildFormattedString
-import com.loohp.hkbuseta.common.utils.currentTimeMillis
 import com.loohp.hkbuseta.compose.PlatformButton
 import com.loohp.hkbuseta.compose.PlatformLinearProgressIndicator
 import com.loohp.hkbuseta.compose.PlatformText
@@ -112,9 +111,7 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun MainLoading(instance: AppActiveContext, stopId: String?, co: Operator?, index: Int?, stop: ImmutableState<Any?>, route: ImmutableState<Any?>, listStopRoute: ImmutableState<ByteArray?>, listStopScrollToStop: String?, listStopShowEta: Boolean?, listStopIsAlightReminder: Boolean?, queryKey: String?, queryRouteNumber: String?, queryBound: String?, queryCo: Operator?, queryDest: String?, queryGMBRegion: GMBRegion?, queryStop: String?, queryStopIndex: Int, queryStopDirectLaunch: Boolean) {
-    val state by remember { Registry.getInstance(instance).also {
-        if (!it.state.value.isProcessing && currentTimeMillis() - it.lastUpdateCheck > 30000) it.checkUpdate(instance, false)
-    }.state }.collectAsStateMultiplatform()
+    val state by remember { Registry.getInstanceCheckUpdate(instance).state }.collectAsStateMultiplatform()
     var splashScreenDone by remember { mutableStateOf(false) }
 
     val iconColor = MaterialTheme.colorScheme.primary.toArgb().toLong()

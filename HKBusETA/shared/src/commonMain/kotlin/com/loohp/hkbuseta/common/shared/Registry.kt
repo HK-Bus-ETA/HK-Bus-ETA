@@ -240,6 +240,16 @@ class Registry {
             }
         }
 
+        fun getInstanceCheckUpdate(context: AppContext): Registry {
+            INSTANCE_LOCK.withLock {
+                val registry = INSTANCE.value ?: return Registry(context, false).apply { INSTANCE.value = this }
+                if (!registry.state.value.isProcessing && currentTimeMillis() - registry.lastUpdateCheck > 30_000) {
+                    registry.checkUpdate(context, suppressUpdateCheck = false)
+                }
+                return registry
+            }
+        }
+
         fun getInstanceNoUpdateCheck(context: AppContext): Registry {
             INSTANCE_LOCK.withLock {
                 return INSTANCE.value?: Registry(context, true).apply { INSTANCE.value = this }

@@ -83,9 +83,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun MainLoading(instance: AppActiveContext, stopId: String?, co: Operator?, index: Int?, stop: ImmutableState<Any?>, route: ImmutableState<Any?>, listStopRoute: ImmutableState<ByteArray?>, listStopScrollToStop: String?, listStopShowEta: Boolean?, queryKey: String?, queryRouteNumber: String?, queryBound: String?, queryCo: Operator?, queryDest: String?, queryGMBRegion: GMBRegion?, queryStop: String?, queryStopIndex: Int, queryStopDirectLaunch: Boolean, alightReminder: Boolean) {
-    val state by remember { Registry.getInstance(instance).also {
-        if (!it.state.value.isProcessing && System.currentTimeMillis() - it.lastUpdateCheck > 30000) it.checkUpdate(instance, false)
-    }.state }.collectAsStateWithLifecycle()
+    val state by remember { Registry.getInstanceCheckUpdate(instance).state }.collectAsStateWithLifecycle()
 
     LaunchedEffect (Unit) {
         if (!alightReminder) {

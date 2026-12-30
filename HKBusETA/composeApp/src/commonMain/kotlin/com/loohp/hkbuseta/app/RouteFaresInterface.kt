@@ -527,10 +527,9 @@ private fun discountSummary(discount: RouteFareDiscount): String? {
 }
 
 private fun fareAmount(cents: Int): String {
-    val magnitude = cents.toLong().absoluteValue
-    val sign = if (cents < 0) "-" else ""
-    val fraction = (magnitude % 100).toString().padStart(2, '0')
-    return "$sign\$${magnitude / 100}.$fraction"
+    val tenths = (cents.toLong().absoluteValue + 5) / 10
+    val sign = if (cents < 0 && tenths != 0L) "-" else ""
+    return "$sign\$${tenths / 10}.${tenths % 10}"
 }
 
 private fun RouteFareLeg.label(): String =
