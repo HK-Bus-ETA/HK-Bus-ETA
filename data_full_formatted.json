@@ -102,7 +102,6 @@
         "182X",
         "18M",
         "18P",
-        "18R",
         "18X",
         "19",
         "19A",
@@ -451,7 +450,6 @@
         "38B",
         "38M",
         "38P",
-        "38S",
         "38X",
         "39",
         "39A",
@@ -1092,7 +1090,6 @@
         "962P",
         "962X",
         "967",
-        "967N",
         "967X",
         "968",
         "968A",
@@ -1183,7 +1180,6 @@
         "B11",
         "B12",
         "B13",
-        "B13S",
         "B14",
         "B15",
         "B2",
@@ -1339,7 +1335,6 @@
         "N64P",
         "N680",
         "N691",
-        "N6X",
         "N72",
         "N78",
         "N796",
@@ -21291,8 +21286,8 @@
             ],
             "O":[
                 "001195",
-                "003339",
                 "001171",
+                "003339",
                 "001032",
                 "001136",
                 "002568",
@@ -444886,8 +444881,8 @@
                 "stops":{
                     "ctb":[
                         "001195",
-                        "003339",
                         "001171",
+                        "003339",
                         "001032",
                         "001136",
                         "002568",
@@ -1481369,10 +1481364,6 @@
                 "en":"Service on specified day, Cross Harbour",
                 "zh":"特定日子服務 過海線"
             },
-            "18R":{
-                "en":"Service on specified day",
-                "zh":"特定日子服務"
-            },
             "22R":{
                 "en":"Service on specified day",
                 "zh":"特定日子服務"
@@ -1481389,10 +1481380,6 @@
                 "en":"Circular, Service on specified day",
                 "zh":"循環線 特定日子服務"
             },
-            "38S":{
-                "en":"Service on specified day",
-                "zh":"特定日子服務"
-            },
             "43R":{
                 "en":"Route Details TBD",
                 "zh":"未有路線資訊"
@@ -1481400,10 +1481387,6 @@
             "47P":{
                 "en":"Peak only",
                 "zh":"繁忙時間"
-            },
-            "4S":{
-                "en":"Service on specified day",
-                "zh":"特定日子服務"
             },
             "50R":{
                 "en":"Service on specified day",
@@ -1481425,10 +1481408,6 @@
                 "en":"Service on specified day",
                 "zh":"特定日子服務"
             },
-            "967N":{
-                "en":"Overnight, Service on specified day",
-                "zh":"通宵線 特定日子服務"
-            },
             "971R":{
                 "en":"Circular, Service on specified day",
                 "zh":"循環線 特定日子服務"
@@ -1481448,10 +1481427,6 @@
             "A25S":{
                 "en":"Service on specified day",
                 "zh":"特定日子服務"
-            },
-            "B13S":{
-                "en":"Service on specified day, Boundary, Cross Harbour (WHC)",
-                "zh":"特定日子服務 口岸線 過海線(西隧)"
             },
             "B7X":{
                 "en":"Route Details TBD",
@@ -1481492,10 +1481467,6 @@
             "N20":{
                 "en":"Overnight",
                 "zh":"通宵線"
-            },
-            "N6X":{
-                "en":"Service on specified day",
-                "zh":"特定日子服務"
             },
             "NB3":{
                 "en":"Overnight, Service on specified day",
@@ -1481634,10 +1481605,6 @@
             "N603":{
                 "en":"On 1 January 2027 only",
                 "zh":"只在除夕夜服務"
-            },
-            "N64P":{
-                "en":"On 26/9/2026 mid-night only",
-                "zh":"只於 26/9/2026 凌晨　提供服務"
             },
             "PB1":{
                 "en":"Pet Bus 🐾",
